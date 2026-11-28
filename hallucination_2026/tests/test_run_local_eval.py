@@ -481,6 +481,75 @@ class LocalEvalTests(unittest.TestCase):
         graded = json.loads(high_cap_path.read_text(encoding="utf-8"))
         self.assertEqual(graded["qa_responses"][0]["grading"]["final_grade"], "DNF")
 
+    def test_power_monitor_integrates_joules_and_computes_joules_per_token(self):
+        import power_monitor  # noqa: E402
+
+        self.assertEqual(power_monitor.parse_watts("206.67\n"), 206.67)
+        self.assertEqual(power_monitor.parse_watts("100.5 W\n50.25 W\n"), 150.75)
+
+        # Constant 200W over 2.0s = 400.0 J total; with 20W idle = 360.0 J marginal
+        samples = [(10.0, 200.0), (11.0, 200.0), (12.0, 200.0)]
+        integ = power_monitor.integrate_watts_interval(samples, 10.0, 12.0, idle_watts=20.0)
+        self.assertIsNotNone(integ)
+        self.assertEqual(integ["mean_gpu_watts"], 200.0)
+        self.assertEqual(integ["energy_joules"], 400.0)
+        self.assertEqual(integ["marginal_energy_joules"], 360.0)
+
+        ep = power_monitor.energy_per_token_metrics(integ, completion_tokens=100)
+        self.assertEqual(ep["joules_per_token"], 4.0)
+        self.assertEqual(ep["marginal_joules_per_token"], 3.6)
+        self.assertAlmostEqual(ep["wh_per_1k_tokens"], 1.1111, places=3)
+
+    def test_run_local_evaluation_records_energy_per_token_when_power_monitor_attached(self):
+        import time as _time
+        import power_monitor  # noqa: E402
+
+        def _fake_call(**kw):
+            _time.sleep(0.01)
+            return {
+                "content": "42 million euros",
+                "model_requested": kw["model_id"],
+                "model_returned": kw["served_model"],
+                "provider": "local:ollama-chat",
+                "reasoning_effort": None,
+                "temperature": kw["temperature"],
+                "prompt_tokens": 20,
+                "completion_tokens": 50,
+                "reasoning_tokens": 0,
+                "total_tokens": 70,
+                "cost_usd": 0.0,
+                "latency_seconds": 0.01,
+                "finish_reason": "stop",
+            }
+
+        mon = power_monitor.GpuPowerMonitor("unused", poll_seconds=0.2, idle_watts=15.0, reader=lambda: 185.0).start()
+        try:
+            with patch.object(run_local_eval, "call_local_endpoint", side_effect=_fake_call):
+                out = run_local_eval.run_local_model_evaluation(
+                    copy.deepcopy(MODEL),
+                    copy.deepcopy(ARTICLES),
+                    copy.deepcopy(ITEMS),
+                    Path(self.tmp.name),
+                    run_date="2026-11-24",
+                    endpoint="http://127.0.0.1:11434",
+                    wire="ollama-chat",
+                    max_workers=1,
+                    hardware_name="RTX 4070 Ti 12GB",
+                    idle_watts=15.0,
+                    power_monitor=mon,
+                )
+        finally:
+            mon.stop()
+
+        data = json.loads(out.read_text(encoding="utf-8"))
+        totals = data["inference_totals"]
+        self.assertEqual(totals["hardware_name"], "RTX 4070 Ti 12GB")
+        self.assertEqual(totals["mean_gpu_watts"], 185.0)
+        self.assertGreater(totals["total_energy_joules"], 0.0)
+        self.assertGreater(totals["joules_per_token"], 0.0)
+        self.assertGreater(totals["marginal_joules_per_token"], 0.0)
+        self.assertGreater(data["qa_responses"][0]["telemetry"]["joules_per_token"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

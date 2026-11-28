@@ -27,6 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from api_effort_policy import fingerprint
 from llm_client import TASK_ROOT, get_article_text, is_article_eligible_for_model
+from power_monitor import GpuPowerMonitor
 from run_eval import (
     OMNISCIENCE_CLOSED_BOOK_PROMPT,
     OMNISCIENCE_GROUNDED_PROMPT,
@@ -524,6 +525,11 @@ def run_local_model_evaluation(
     timeout: int = 600,
     num_ctx: Optional[int] = None,
     dry_run: bool = False,
+    power_cmd: Optional[str] = None,
+    power_poll_seconds: float = 1.0,
+    idle_watts: Optional[float] = None,
+    hardware_name: Optional[str] = None,
+    power_monitor: Optional[GpuPowerMonitor] = None,
 ) -> Path | Dict[str, Any]:
     requested_model_meta = copy.deepcopy(model_meta)
     model_meta = copy.deepcopy(model_meta)
@@ -728,12 +734,18 @@ def run_local_model_evaluation(
 
     results_dir.mkdir(parents=True, exist_ok=True)
     ckpt_lock = threading.Lock()
+    own_monitor = False
+    monitor = power_monitor
+    if monitor is None and power_cmd:
+        monitor = GpuPowerMonitor(power_cmd, poll_seconds=power_poll_seconds, idle_watts=idle_watts).start()
+        own_monitor = True
 
     def _exec_one(t: Dict[str, Any]) -> Dict[str, Any]:
         key = f"{t['eval_mode']}::{t['item_id']}"
         if key in existing_cache:
             return existing_cache[key]
         try:
+            call_t0 = time.time()
             resp = call_local_endpoint(
                 endpoint=endpoint,
                 wire=wire,
@@ -745,10 +757,16 @@ def run_local_model_evaluation(
                 timeout=timeout,
                 num_ctx=num_ctx,
             )
+            call_t1 = time.time()
+            telem = {k: v for k, v in resp.items() if k != "content"}
+            if monitor is not None:
+                energy = monitor.snapshot_interval(call_t0, call_t1, int(resp.get("completion_tokens") or 0))
+                if energy:
+                    telem.update(energy)
             row = {
                 **{k: v for k, v in t.items() if k not in ("prompt", "request")},
                 "response": resp["content"],
-                "telemetry": {k: v for k, v in resp.items() if k != "content"},
+                "telemetry": telem,
             }
             if _is_reusable_row(row, t, model_id, temperature):
                 with ckpt_lock:
@@ -787,21 +805,25 @@ def run_local_model_evaluation(
     loops_so_far = 0
     ct_so_far = 0
     lat_so_far = 0.0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as ex:
-        fut_to_idx = {ex.submit(_exec_one, tasks[i]): i for i in range(len(tasks))}
-        for fut in concurrent.futures.as_completed(fut_to_idx):
-            idx = fut_to_idx[fut]
-            row = fut.result()
-            results_list[idx] = row
-            done_count += 1
-            tel = row.get("telemetry") or {}
-            if tel.get("finish_reason") == "loop":
-                loops_so_far += 1
-            ct_so_far += int(tel.get("completion_tokens") or 0)
-            lat_so_far += float(tel.get("latency_seconds") or 0.0)
-            if done_count % 15 == 0 or done_count == len(tasks):
-                avg_tps = f", avg_tps={ct_so_far / lat_so_far:.1f}" if lat_so_far > 0 and ct_so_far > 0 else ""
-                print(f"  [{model_id}] completed {done_count}/{len(tasks)} calls ({time.time() - t_start:.1f}s, loops={loops_so_far}{avg_tps})")
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as ex:
+            fut_to_idx = {ex.submit(_exec_one, tasks[i]): i for i in range(len(tasks))}
+            for fut in concurrent.futures.as_completed(fut_to_idx):
+                idx = fut_to_idx[fut]
+                row = fut.result()
+                results_list[idx] = row
+                done_count += 1
+                tel = row.get("telemetry") or {}
+                if tel.get("finish_reason") == "loop":
+                    loops_so_far += 1
+                ct_so_far += int(tel.get("completion_tokens") or 0)
+                lat_so_far += float(tel.get("latency_seconds") or 0.0)
+                if done_count % 15 == 0 or done_count == len(tasks):
+                    avg_tps = f", avg_tps={ct_so_far / lat_so_far:.1f}" if lat_so_far > 0 and ct_so_far > 0 else ""
+                    print(f"  [{model_id}] completed {done_count}/{len(tasks)} calls ({time.time() - t_start:.1f}s, loops={loops_so_far}{avg_tps})")
+    finally:
+        if own_monitor and monitor is not None:
+            monitor.stop()
 
     results_list = [{k: v for k, v in r.items() if k != "grading"} for r in results_list]
     qa_responses = [r for r in results_list if r["task_type"] == "qa"]
@@ -816,6 +838,30 @@ def run_local_model_evaluation(
     )
     median_decode_tps = round(decode_tps_vals[len(decode_tps_vals) // 2], 2) if decode_tps_vals else None
     loop_count = sum(1 for r in results_list if r["telemetry"].get("finish_reason") == "loop")
+    energy_rows = [r["telemetry"] for r in results_list if isinstance(r["telemetry"].get("energy_joules"), (int, float))]
+    energy_summary: Dict[str, Any] = {}
+    if energy_rows:
+        tot_j = sum(float(t["energy_joules"]) for t in energy_rows)
+        e_ctok = sum(int(t.get("completion_tokens") or 0) for t in energy_rows)
+        watts_vals = [float(t["mean_gpu_watts"]) for t in energy_rows if isinstance(t.get("mean_gpu_watts"), (int, float))]
+        j_per_tok = round(tot_j / e_ctok, 4) if e_ctok > 0 else None
+        energy_summary = {
+            **({"hardware_name": hardware_name} if hardware_name else {}),
+            "total_energy_joules": round(tot_j, 2),
+            "total_energy_wh": round(tot_j / 3600.0, 4),
+            **({"mean_gpu_watts": round(sum(watts_vals) / len(watts_vals), 2)} if watts_vals else {}),
+            **({"joules_per_token": j_per_tok, "wh_per_1k_tokens": round(j_per_tok * 1000.0 / 3600.0, 4)} if j_per_tok is not None else {}),
+        }
+        marg_rows = [t for t in energy_rows if isinstance(t.get("marginal_energy_joules"), (int, float))]
+        if marg_rows and e_ctok > 0:
+            tot_mj = sum(float(t["marginal_energy_joules"]) for t in marg_rows)
+            mj_tok = round(tot_mj / e_ctok, 4)
+            energy_summary.update(
+                idle_gpu_watts=idle_watts,
+                marginal_energy_wh=round(tot_mj / 3600.0, 4),
+                marginal_joules_per_token=mj_tok,
+                marginal_wh_per_1k_tokens=round(mj_tok * 1000.0 / 3600.0, 4),
+            )
 
     payload = {
         "run_date": run_date,
@@ -840,6 +886,7 @@ def run_local_model_evaluation(
             "effective_tokens_per_second": _tps(total_completion_tokens, total_completion_time),
             **({"median_decode_tokens_per_second": median_decode_tps} if median_decode_tps is not None else {}),
             "loop_count": loop_count,
+            **energy_summary,
         },
         "qa_responses": qa_responses,
         "summary_responses": summary_responses,
@@ -870,6 +917,10 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--num-ctx", type=int, default=None, help="Explicit Ollama num_ctx (e.g. 32768)")
+    ap.add_argument("--power-cmd", default=None, help="Optional shell command returning live GPU watts (e.g. nvidia-smi locally or over SSH)")
+    ap.add_argument("--power-poll-sec", type=float, default=1.0, help="Power polling interval in seconds")
+    ap.add_argument("--idle-watts", type=float, default=None, help="Optional baseline idle GPU wattage for marginal J/token")
+    ap.add_argument("--hardware-name", default=None, help="Hardware label recorded with energy telemetry (e.g. 'RTX 4070 Ti 12GB')")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -892,6 +943,10 @@ def main() -> None:
         timeout=args.timeout,
         num_ctx=args.num_ctx,
         dry_run=args.dry_run,
+        power_cmd=args.power_cmd,
+        power_poll_seconds=args.power_poll_sec,
+        idle_watts=args.idle_watts,
+        hardware_name=args.hardware_name,
     )
     if args.dry_run:
         print(json.dumps(res, indent=2, ensure_ascii=False))
