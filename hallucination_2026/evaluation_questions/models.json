@@ -2040,6 +2040,22 @@
         "summary_max_tokens": 32768,
         "reasoning_effort": null
       }
+    },
+    {
+      "model_id": "amazon/ergo-1.0",
+      "display_name": "Amazon Ergo 1.0",
+      "lab": "amazon",
+      "size_class": "open_weight_frontier",
+      "vendor_published_cutoff": "2026-05-31",
+      "public_release_date": "2026-12-01",
+      "effective_cutoff": "2026-05-31",
+      "cutoff_source": "vendor_published",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768,
+        "reasoning_effort": null
+      }
     }
   ]
 }
