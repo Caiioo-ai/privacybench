@@ -547,6 +547,48 @@
         "qa_max_tokens": 32768,
         "summary_max_tokens": 32768
       }
+    },
+    {
+      "model_id": "local/qwen3.8-27b-q4_k_m",
+      "display_name": "Qwen3.8 27B (Q4_K_M)",
+      "lab": "qwen",
+      "size_class": "local",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-08-14",
+      "effective_cutoff": "2026-08-14",
+      "cutoff_source": "public_release_date",
+      "local": {
+        "engine": "ollama",
+        "served_model": "qwen3.8:27b-q4_K_M",
+        "quantization": "Q4_K_M",
+        "context_length": 32768
+      },
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768
+      }
+    },
+    {
+      "model_id": "local/inkling-2-mini-26b-a5b",
+      "display_name": "Inkling 2 Mini 26B A5B (Q4_K_M)",
+      "lab": "thinkingmachines",
+      "size_class": "local",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-20",
+      "effective_cutoff": "2026-11-09",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "local": {
+        "engine": "ollama",
+        "served_model": "inkling-2-mini:26b-a5b",
+        "quantization": "Q4_K_M",
+        "context_length": 32768
+      },
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768
+      }
     }
   ]
 }
