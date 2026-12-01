@@ -2024,6 +2024,22 @@
         "summary_max_tokens": 32768,
         "reasoning_effort": "high"
       }
+    },
+    {
+      "model_id": "thinkingmachines/inkling-2-mini",
+      "display_name": "Inkling 2 Mini (max)",
+      "lab": "thinkingmachines",
+      "size_class": "open_weight_mid",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-20",
+      "effective_cutoff": "2026-11-09",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768,
+        "reasoning_effort": null
+      }
     }
   ]
 }
