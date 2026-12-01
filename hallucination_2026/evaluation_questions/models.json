@@ -384,7 +384,7 @@
     },
     {
       "model_id": "thinkingmachines/inkling-small",
-      "display_name": "Inkling Small (xhigh)",
+      "display_name": "Inkling Small (max)",
       "lab": "thinkingmachines",
       "size_class": "open_weight_large",
       "vendor_published_cutoff": null,
@@ -393,14 +393,14 @@
       "cutoff_source": "release_date_fallback",
       "default_params": {
         "temperature": 0.0,
-        "qa_max_tokens": 4096,
-        "summary_max_tokens": 4096,
-        "reasoning_effort": "xhigh"
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768,
+        "reasoning_effort": null
       }
     },
     {
       "model_id": "thinkingmachines/inkling",
-      "display_name": "Inkling (xhigh)",
+      "display_name": "Inkling (max)",
       "lab": "thinkingmachines",
       "size_class": "open_weight_large",
       "vendor_published_cutoff": null,
@@ -409,9 +409,9 @@
       "cutoff_source": "release_date_fallback",
       "default_params": {
         "temperature": 0.0,
-        "qa_max_tokens": 4096,
-        "summary_max_tokens": 4096,
-        "reasoning_effort": "xhigh"
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768,
+        "reasoning_effort": null
       }
     },
     {
