@@ -2056,6 +2056,54 @@
         "summary_max_tokens": 32768,
         "reasoning_effort": null
       }
+    },
+    {
+      "model_id": "inclusionai/ling-3.2-flash",
+      "display_name": "Ling 3.2 Flash",
+      "lab": "inclusionai",
+      "size_class": "open_weight_large",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-13",
+      "effective_cutoff": "2026-11-13",
+      "cutoff_source": "release_date_fallback",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 235929,
+        "summary_max_tokens": 235929,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "baidu/ernie-5.5-flash-preview",
+      "display_name": "ERNIE 5.5 Flash Preview (high)",
+      "lab": "baidu",
+      "size_class": "mid_size",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-10",
+      "effective_cutoff": "2026-11-10",
+      "cutoff_source": "release_date_fallback",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 921600,
+        "summary_max_tokens": 921600,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "qwen/qwen4-35b-a3b",
+      "display_name": "Qwen4 35B A3B (xhigh)",
+      "lab": "qwen",
+      "size_class": "open_weight_mid",
+      "vendor_published_cutoff": "2025-10-01",
+      "public_release_date": "2026-12-04",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 65536,
+        "summary_max_tokens": 65536,
+        "reasoning_effort": null
+      }
     }
   ]
 }
