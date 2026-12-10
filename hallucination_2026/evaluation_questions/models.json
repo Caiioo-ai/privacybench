@@ -2104,6 +2104,70 @@
         "summary_max_tokens": 65536,
         "reasoning_effort": null
       }
+    },
+    {
+      "model_id": "meta/muse-ember-1.1:free",
+      "display_name": "Muse Ember 1.1 (free, max)",
+      "lab": "meta",
+      "size_class": "mid",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-08",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 524288,
+        "summary_max_tokens": 524288,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "minimax/minimax-m4",
+      "display_name": "MiniMax M4 (max)",
+      "lab": "minimax",
+      "size_class": "open_weight_frontier",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-03",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 262144,
+        "summary_max_tokens": 262144,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "z-ai/glm-5.4",
+      "display_name": "GLM-5.4 (max)",
+      "lab": "z-ai",
+      "size_class": "frontier",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-02",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 943718,
+        "summary_max_tokens": 943718,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "stepfun/step-5",
+      "display_name": "Step 5 (max)",
+      "lab": "stepfun",
+      "size_class": "open_weight_frontier",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-30",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 943718,
+        "summary_max_tokens": 943718,
+        "reasoning_effort": null
+      }
     }
   ]
 }
