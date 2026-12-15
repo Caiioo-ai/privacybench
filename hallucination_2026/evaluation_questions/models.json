@@ -2184,6 +2184,70 @@
         "summary_max_tokens": 943718,
         "reasoning_effort": null
       }
+    },
+    {
+      "model_id": "upstage/solar-mini-4-5",
+      "display_name": "Solar Mini 4.5 (max)",
+      "lab": "upstage",
+      "size_class": "small",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-24",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 131072,
+        "summary_max_tokens": 131072,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "inclusionai/ling-3.2-air",
+      "display_name": "Ling 3.2 Air",
+      "lab": "inclusionai",
+      "size_class": "open_weight_mid",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-25",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 32768,
+        "summary_max_tokens": 32768,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "kt/midm-k-3.0-pro",
+      "display_name": "Mi:dm K 3.0 Pro",
+      "lab": "kt",
+      "size_class": "mid",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-05",
+      "effective_cutoff": "2026-11-05",
+      "cutoff_source": "release_date_fallback",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 235615,
+        "summary_max_tokens": 235615,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "tencent/hy4",
+      "display_name": "Tencent Hy4 (high)",
+      "lab": "tencent",
+      "size_class": "frontier",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-11-04",
+      "effective_cutoff": "2026-11-04",
+      "cutoff_source": "release_date_fallback",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 65536,
+        "summary_max_tokens": 65536,
+        "reasoning_effort": null
+      }
     }
   ]
 }
