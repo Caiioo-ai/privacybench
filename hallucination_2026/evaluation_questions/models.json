@@ -2248,6 +2248,22 @@
         "summary_max_tokens": 65536,
         "reasoning_effort": null
       }
+    },
+    {
+      "model_id": "openai/gpt-6.3-astra",
+      "display_name": "GPT-6.3 Astra (high)",
+      "lab": "openai",
+      "size_class": "frontier",
+      "vendor_published_cutoff": "2026-05-18",
+      "public_release_date": "2026-12-11",
+      "effective_cutoff": "2026-05-18",
+      "cutoff_source": "vendor_published",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 128000,
+        "summary_max_tokens": 128000,
+        "reasoning_effort": "high"
+      }
     }
   ]
 }
