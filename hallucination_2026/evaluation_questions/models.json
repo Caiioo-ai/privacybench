@@ -2264,6 +2264,38 @@
         "summary_max_tokens": 128000,
         "reasoning_effort": "high"
       }
+    },
+    {
+      "model_id": "mistralai/mistral-5-flash",
+      "display_name": "Mistral 5 Flash (max)",
+      "lab": "mistralai",
+      "size_class": "mid",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-17",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 262144,
+        "summary_max_tokens": 262144,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "mistralai/mistral-5-nano",
+      "display_name": "Mistral 5 Nano (max)",
+      "lab": "mistralai",
+      "size_class": "small",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-17",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 262144,
+        "summary_max_tokens": 262144,
+        "reasoning_effort": null
+      }
     }
   ]
 }
