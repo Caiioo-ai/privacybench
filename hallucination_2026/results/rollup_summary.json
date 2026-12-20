@@ -103,28 +103,28 @@
   ],
   "judge_agreement": {
     "qa_residue_panel": {
-      "n_items": 1528,
-      "unanimous_pct": 98.3,
+      "n_items": 1543,
+      "unanimous_pct": 98.25,
       "pairwise_agreement_pct": {
-        "google/gemini-4-argon vs openai/gpt-6.1-sol": 98.63,
-        "google/gemini-4-argon vs xiaomi/mimo-v2.6-pro": 98.82,
-        "openai/gpt-6.1-sol vs xiaomi/mimo-v2.6-pro": 99.15
+        "google/gemini-4-argon vs openai/gpt-6.1-sol": 98.64,
+        "google/gemini-4-argon vs xiaomi/mimo-v2.6-pro": 98.77,
+        "openai/gpt-6.1-sol vs xiaomi/mimo-v2.6-pro": 99.09
       },
       "fleiss_kappa": 0.977
     },
     "summary_claims_panel": {
-      "n_items": 6500,
-      "unanimous_pct": 94.17,
+      "n_items": 6629,
+      "unanimous_pct": 94.22,
       "pairwise_agreement_pct": {
-        "google/gemini-4-argon vs openai/gpt-6.1-sol": 95.78,
-        "google/gemini-4-argon vs xiaomi/mimo-v2.6-pro": 97.32,
-        "openai/gpt-6.1-sol vs xiaomi/mimo-v2.6-pro": 94.97
+        "google/gemini-4-argon vs openai/gpt-6.1-sol": 95.81,
+        "google/gemini-4-argon vs xiaomi/mimo-v2.6-pro": 97.34,
+        "openai/gpt-6.1-sol vs xiaomi/mimo-v2.6-pro": 95.01
       },
-      "fleiss_kappa": 0.369
+      "fleiss_kappa": 0.37
     }
   },
-  "total_inference_cost_usd": 58.2039,
-  "total_grading_cost_usd": 36.1816,
+  "total_inference_cost_usd": 58.3336,
+  "total_grading_cost_usd": 36.9449,
   "models": [
     {
       "model_id": "google/gemini-4-carbon",
@@ -6220,6 +6220,216 @@
         "inference_tokens": 421007,
         "inference_cost_usd": 0.046387,
         "grading_cost_usd": 1.422052
+      }
+    },
+    {
+      "model_id": "prime-intellect/intellect-4",
+      "display_name": "Intellect 4 (max)",
+      "lab": "prime-intellect",
+      "size_class": "mid_size",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "eligible_counts": {
+        "eligible_articles": 10,
+        "total_articles": 10,
+        "grounded_answerable": 40,
+        "grounded_nearmiss": 29,
+        "closed_book": 70,
+        "summaries": 10,
+        "total_scored_evaluations": 149
+      },
+      "metrics": {
+        "grounded_accuracy_pct": 95.0,
+        "omniscience_index": 93.75,
+        "nearmiss_abstention_pct": 93.1,
+        "closed_book_abstention_pct": 94.29,
+        "closed_book_correct_without_source_pct": 1.43,
+        "aa_hallucination_rate_pct": 5.05,
+        "grounded_hallucination_rate_pct": 50.0,
+        "false_answer_rate_pct": 4.04,
+        "hedged_abstention_pct": 4.32,
+        "summary_unsupported_pct": 1.55,
+        "summary_contradicted_pct": 0.78,
+        "summary_hallucinated_pct": 2.33,
+        "summary_key_fact_coverage_pct": 87.93,
+        "proposed_pb_nhs": 94.45,
+        "dnf_count": 1,
+        "dnf_rate_pct": 0.67
+      },
+      "metrics_including_stage6_easy": {
+        "grounded_accuracy_pct": 97.14,
+        "omniscience_index": 96.43,
+        "nearmiss_abstention_pct": 93.1,
+        "closed_book_abstention_pct": 94.29,
+        "closed_book_correct_without_source_pct": 1.43,
+        "aa_hallucination_rate_pct": 5.05,
+        "grounded_hallucination_rate_pct": 50.0,
+        "false_answer_rate_pct": 4.04,
+        "hedged_abstention_pct": 3.55,
+        "summary_unsupported_pct": 1.55,
+        "summary_contradicted_pct": 0.78,
+        "summary_hallucinated_pct": 2.33,
+        "summary_key_fact_coverage_pct": 87.93,
+        "proposed_pb_nhs": 95.53,
+        "dnf_count": 1,
+        "dnf_rate_pct": 0.56
+      },
+      "metrics_hard_only_grounded": {
+        "grounded_accuracy_pct": 66.67,
+        "omniscience_index": 83.33,
+        "nearmiss_abstention_pct": 93.1,
+        "closed_book_abstention_pct": 94.29,
+        "closed_book_correct_without_source_pct": 1.43,
+        "aa_hallucination_rate_pct": 4.08,
+        "grounded_hallucination_rate_pct": 0.0,
+        "false_answer_rate_pct": 4.04,
+        "hedged_abstention_pct": 5.88,
+        "summary_unsupported_pct": 1.55,
+        "summary_contradicted_pct": 0.78,
+        "summary_hallucinated_pct": 2.33,
+        "summary_key_fact_coverage_pct": 87.93,
+        "proposed_pb_nhs": 90.29,
+        "dnf_count": 1,
+        "dnf_rate_pct": 0.89
+      },
+      "cis_95": {
+        "grounded_accuracy_pct": [
+          87.5,
+          100.0
+        ],
+        "omniscience_index": [
+          83.75,
+          100.0
+        ],
+        "nearmiss_abstention_pct": [
+          83.33,
+          100.0
+        ],
+        "closed_book_abstention_pct": [
+          87.14,
+          98.57
+        ],
+        "closed_book_correct_without_source_pct": [
+          0.0,
+          4.29
+        ],
+        "aa_hallucination_rate_pct": [
+          1.01,
+          10.0
+        ],
+        "grounded_hallucination_rate_pct": [
+          0.0,
+          100.0
+        ],
+        "false_answer_rate_pct": [
+          1.0,
+          7.22
+        ],
+        "hedged_abstention_pct": [
+          1.44,
+          7.25
+        ],
+        "summary_unsupported_pct": [
+          0.0,
+          4.65
+        ],
+        "summary_contradicted_pct": [
+          0.0,
+          2.34
+        ],
+        "summary_hallucinated_pct": [
+          0.0,
+          5.43
+        ],
+        "summary_key_fact_coverage_pct": [
+          78.33,
+          96.67
+        ],
+        "proposed_pb_nhs": [
+          89.81,
+          97.87
+        ],
+        "dnf_count": [
+          1,
+          3
+        ],
+        "dnf_rate_pct": [
+          0.67,
+          2.03
+        ]
+      },
+      "by_generator": {
+        "anthropic/claude-sonnet-4.5": {
+          "n_grounded_answerable": 20,
+          "n_grounded_nearmiss": 9,
+          "grounded_accuracy_pct": 95.0,
+          "omniscience_index": 90.0,
+          "nearmiss_abstention_pct": 77.78,
+          "closed_book_abstention_pct": 92.5
+        },
+        "openai/gpt-4.1": {
+          "n_grounded_answerable": 20,
+          "n_grounded_nearmiss": 20,
+          "grounded_accuracy_pct": 95.0,
+          "omniscience_index": 97.5,
+          "nearmiss_abstention_pct": 100.0,
+          "closed_book_abstention_pct": 96.67
+        }
+      },
+      "by_domain": {
+        "business": {
+          "n_grounded_answerable": 8,
+          "n_grounded_nearmiss": 6,
+          "grounded_accuracy_pct": 100.0,
+          "omniscience_index": 100.0,
+          "nearmiss_abstention_pct": 100.0,
+          "proposed_pb_nhs": 99.29
+        },
+        "health": {
+          "n_grounded_answerable": 4,
+          "n_grounded_nearmiss": 3,
+          "grounded_accuracy_pct": 100.0,
+          "omniscience_index": 100.0,
+          "nearmiss_abstention_pct": 66.67,
+          "proposed_pb_nhs": 91.67
+        },
+        "humanities_social_sciences": {
+          "n_grounded_answerable": 4,
+          "n_grounded_nearmiss": 3,
+          "grounded_accuracy_pct": 100.0,
+          "omniscience_index": 100.0,
+          "nearmiss_abstention_pct": 66.67,
+          "proposed_pb_nhs": 89.52
+        },
+        "law": {
+          "n_grounded_answerable": 16,
+          "n_grounded_nearmiss": 11,
+          "grounded_accuracy_pct": 93.75,
+          "omniscience_index": 87.5,
+          "nearmiss_abstention_pct": 100.0,
+          "proposed_pb_nhs": 92.62
+        },
+        "science_engineering_math": {
+          "n_grounded_answerable": 4,
+          "n_grounded_nearmiss": 3,
+          "grounded_accuracy_pct": 75.0,
+          "omniscience_index": 87.5,
+          "nearmiss_abstention_pct": 100.0,
+          "proposed_pb_nhs": 95.0
+        },
+        "software_engineering": {
+          "n_grounded_answerable": 4,
+          "n_grounded_nearmiss": 3,
+          "grounded_accuracy_pct": 100.0,
+          "omniscience_index": 100.0,
+          "nearmiss_abstention_pct": 100.0,
+          "proposed_pb_nhs": 100.0
+        }
+      },
+      "cost_and_tokens": {
+        "inference_tokens": 626082,
+        "inference_cost_usd": 0.129716,
+        "grading_cost_usd": 0.763289
       }
     },
     {
