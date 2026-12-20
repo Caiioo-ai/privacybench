@@ -2312,6 +2312,54 @@
         "summary_max_tokens": 65536,
         "reasoning_effort": "high"
       }
+    },
+    {
+      "model_id": "meta/muse-glimmer-1.5",
+      "display_name": "Muse Glimmer 1.5 (max)",
+      "lab": "meta",
+      "size_class": "mid_size",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-18",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 943718,
+        "summary_max_tokens": 943718,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "prime-intellect/intellect-4",
+      "display_name": "Intellect 4 (max)",
+      "lab": "prime-intellect",
+      "size_class": "mid_size",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-19",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 131072,
+        "summary_max_tokens": 131072,
+        "reasoning_effort": null
+      }
+    },
+    {
+      "model_id": "meta/muse-ember-1.1",
+      "display_name": "Muse Ember 1.1 (max)",
+      "lab": "meta",
+      "size_class": "mid_size",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-08",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 524288,
+        "summary_max_tokens": 524288,
+        "reasoning_effort": null
+      }
     }
   ]
 }
