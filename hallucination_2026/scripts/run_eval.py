@@ -80,11 +80,16 @@ def run_model_evaluation(
     model_meta = copy.deepcopy(model_meta)
     model_id = model_meta["model_id"]
     catalog = capability_catalog if capability_catalog is not None else fetch_capability_catalog()
-    # One level for every model (the router's snap), or the legacy highest declared native effort.
-    effort_policy = (resolve_level_effort(model_id, catalog, effort_level) if effort_level
-                     else resolve_effort(model_id, catalog))
     gateway = gateway_name()
     route = loaded_route(model_id)
+    effective_catalog = catalog
+    if (route is not None and isinstance(route.get("capability_declaration"), dict)
+            and not any(isinstance(r, dict) and r.get("id") == model_id for r in (catalog.get("data") or []))):
+        decl = {**route["capability_declaration"], "id": model_id}
+        effective_catalog = {**catalog, "data": [*(catalog.get("data") or []), decl]}
+    # One level for every model (the router's snap), or the legacy highest declared native effort.
+    effort_policy = (resolve_level_effort(model_id, effective_catalog, effort_level) if effort_level
+                     else resolve_effort(model_id, effective_catalog))
     explicit_cache = route is not None
     params = model_meta.setdefault("default_params", {})
     params["reasoning_effort"] = effort_policy["selected_effort"]

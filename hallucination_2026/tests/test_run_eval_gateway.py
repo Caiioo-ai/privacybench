@@ -82,6 +82,27 @@ class GatewayRunner(unittest.TestCase):
         self.assertGreater(len(capped), 0)
         self.assertLess(len(self.calls), len(rows))
 
+    def test_cometapi_capability_declaration_fallback_when_absent_from_openrouter(self):
+        pre_or_model = copy.deepcopy(MODEL)
+        pre_or_model['model_id'] = 'test/pre-openrouter'
+        route_with_decl = {
+            **ROUTE,
+            'model': 'pre-openrouter',
+            'wire': 'openai-chat',
+            'capability_declaration': {
+                'reasoning': {'mandatory': False, 'default_enabled': True, 'supported_efforts': ['max', 'high', 'low', 'none'], 'default_effort': 'max'},
+                'supported_parameters': ['reasoning', 'reasoning_effort', 'temperature', 'max_tokens'],
+            },
+        }
+        with patch.object(run_eval, 'loaded_route', return_value=route_with_decl):
+            plan = run_eval.run_model_evaluation(
+                pre_or_model, copy.deepcopy(ARTICLES), copy.deepcopy(ITEMS),
+                Path(self.tmp.name), '2099-01-01', max_workers=4,
+                capability_catalog=copy.deepcopy(CATALOG), dry_run=True,
+            )
+        self.assertEqual(plan['resolved_params']['reasoning_effort'], 'max')
+        self.assertEqual(plan['effort_policy']['state'], 'selected-highest-native')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -2413,6 +2413,36 @@
         "wire": "anthropic-messages",
         "served_ids": []
       }
+    },
+    {
+      "model_id": "moonshotai/kimi-k3.2-flash",
+      "display_name": "Kimi K3.2 Flash (max)",
+      "lab": "moonshotai",
+      "size_class": "mid_size",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-23",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 1.0,
+        "qa_max_tokens": 943718,
+        "summary_max_tokens": 943718,
+        "reasoning_effort": null
+      },
+      "cometapi": {
+        "model": "kimi-k3.2-flash",
+        "wire": "openai-chat",
+        "served_ids": [],
+        "capability_declaration": {
+          "reasoning": {
+            "mandatory": false,
+            "default_enabled": true,
+            "supported_efforts": ["max", "xhigh", "high", "medium", "low", "none"],
+            "default_effort": "max"
+          },
+          "supported_parameters": ["reasoning", "reasoning_effort", "temperature", "max_tokens", "tools"]
+        }
+      }
     }
   ]
 }
