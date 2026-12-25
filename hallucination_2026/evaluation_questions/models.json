@@ -2443,6 +2443,22 @@
           "supported_parameters": ["reasoning", "reasoning_effort", "temperature", "max_tokens", "tools"]
         }
       }
+    },
+    {
+      "model_id": "tencent/hy4.1-flash",
+      "display_name": "Tencent Hy4.1 Flash (high)",
+      "lab": "tencent",
+      "size_class": "mid_size",
+      "vendor_published_cutoff": null,
+      "public_release_date": "2026-12-24",
+      "effective_cutoff": "2026-11-16",
+      "cutoff_source": "owner_ruling_pre_release_freeze",
+      "default_params": {
+        "temperature": 0.0,
+        "qa_max_tokens": 65536,
+        "summary_max_tokens": 65536,
+        "reasoning_effort": "high"
+      }
     }
   ]
 }
